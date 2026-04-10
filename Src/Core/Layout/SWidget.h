@@ -5,15 +5,14 @@
 #include "FGeometry.h"
 #include "FArrangedWidget.h"
 #include "../EventSystem/Delegate.h"
+#include "../EventSystem/Event.h"
+#include "../EventSystem/InputComponent.h"
 #include "../Style/EWidgetState.h"
 
 namespace ImWidgetV2
 {
 
 // 前向声明
-class SWidget;
-class FInputComponent;
-class FArrangedChildren;
 class FStyleSet;
 
 // ============================================================================
@@ -52,6 +51,17 @@ public:
     bool IsVisible() const { return m_bIsVisible; }
 
     // ========================================================================
+    // 回复结构
+    // ========================================================================
+    struct FReply
+    {
+        bool m_bHandled = false;
+
+        static FReply Handled() { FReply R; R.m_bHandled = true; return R; }
+        static FReply Unhandled() { return FReply(); }
+    };
+
+    // ========================================================================
     // 测量-排列
     // ========================================================================
     virtual FVector2 ComputeDesiredSize(float WidthConstraint = -1.0f) const;
@@ -66,15 +76,6 @@ public:
     virtual FReply OnKeyPressed(FKeyEvent& Event);
     virtual FReply OnKeyReleased(FKeyEvent& Event);
     virtual FReply OnCharInput(FCharEvent& Event);
-
-    // 默认实现：如果未处理返回 Unhandled
-    struct FReply
-    {
-        bool m_bHandled = false;
-
-        static FReply Handled() { FReply R; R.m_bHandled = true; return R; }
-        static FReply Unhandled() { return FReply(); }
-    };
 
     // ========================================================================
     // 样式
@@ -107,6 +108,7 @@ protected:
     FGeometry m_Geometry;
     const FStyleSet* m_pStyle;
     EWidgetState m_WidgetState;
+    bool m_bIsVisible = true;
 
     TUniquePtr<FInputComponent> m_InputComponent;
 };

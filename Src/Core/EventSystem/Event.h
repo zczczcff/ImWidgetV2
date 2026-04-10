@@ -22,6 +22,10 @@ public:
 
     virtual ~FInputEvent() = default;
 
+    // 事件类型查询
+    virtual bool IsPointerEvent() const { return false; }
+    virtual bool IsKeyEvent() const { return false; }
+
     // 修饰键
     bool m_bAlt : 1;
     bool m_bCtrl : 1;
@@ -55,6 +59,9 @@ public:
         , m_ClickCount(0)
     {}
 
+    // 事件类型查询
+    virtual bool IsPointerEvent() const override { return true; }
+
     FVector2 m_Position;      // 当前坐标
     FVector2 m_Delta;         // 移动增量
     int32 m_Button;           // 按钮 (0=left, 1=right, 2=middle)
@@ -78,6 +85,9 @@ public:
         , m_ScanCode(0)
         , m_bIsRepeat(false)
     {}
+
+    // 事件类型查询
+    virtual bool IsKeyEvent() const override { return true; }
 
     int32 m_KeyCode;          // ImGuiKey_* 码
     int32 m_ScanCode;         // 扫描码

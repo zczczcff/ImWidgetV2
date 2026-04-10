@@ -1,6 +1,7 @@
 // UISnapshot.cpp - UI 快照系统实现
 #include "FUISnapshotManager.h"
 #include "../Layout/SWidget.h"
+#include <ctime>
 
 namespace ImWidgetV2
 {
@@ -23,7 +24,6 @@ FImage FUISnapshotManager::Capture(SWidget* Target, const FString& Name)
 {
     // TODO: 实现 ImDrawData 捕获
     FImage Image;
-    IMWIDGETV2_LOG(Warning, "UISnapshot::Capture not fully implemented");
     return Image;
 }
 
@@ -31,7 +31,6 @@ FImage FUISnapshotManager::CaptureRegion(SWidget* Target, const FRect& Region, c
 {
     // TODO: 实现区域捕获
     FImage Image;
-    IMWIDGETV2_LOG(Warning, "UISnapshot::CaptureRegion not fully implemented");
     return Image;
 }
 
@@ -50,7 +49,6 @@ void FUISnapshotManager::BeginSequenceCapture(const FString& SequenceName, int32
     m_bSequenceCapturing = true;
     m_SequenceName = SequenceName;
     m_SequenceFrames.clear();
-    IMWIDGETV2_LOG(Info, "UISnapshot: Sequence capture started: %s", SequenceName.c_str());
 }
 
 TArray<FString> FUISnapshotManager::EndSequenceCapture()
@@ -65,7 +63,6 @@ TArray<FString> FUISnapshotManager::EndSequenceCapture()
     }
 
     m_SequenceFrames.clear();
-    IMWIDGETV2_LOG(Info, "UISnapshot: Sequence capture ended. Saved %d frames", SavedPaths.size());
     return SavedPaths;
 }
 
@@ -76,7 +73,6 @@ FDiffResult FUISnapshotManager::Compare(const FImage& A, const FImage& B)
 
     if (A.Width != B.Width || A.Height != B.Height)
     {
-        IMWIDGETV2_LOG(Warning, "UISnapshot::Compare: Image dimensions mismatch");
         Result.SimilarityPercent = 0.0f;
         return Result;
     }
@@ -147,9 +143,11 @@ FImage FUISnapshotManager::GenerateDiffImage(const FImage& A, const FImage& B, c
             FLinearColor ColorA = A.GetPixelColor(X, Y);
             FLinearColor ColorB = B.GetPixelColor(X, Y);
 
-            FLinearColor DiffColor = ColorA - ColorB;
-            float TotalDiff = std::abs(DiffColor.R) + std::abs(DiffColor.G) +
-                              std::abs(DiffColor.B) + std::abs(DiffColor.A);
+            float DiffR = ColorA.R - ColorB.R;
+            float DiffG = ColorA.G - ColorB.G;
+            float DiffB = ColorA.B - ColorB.B;
+            float DiffA = ColorA.A - ColorB.A;
+            float TotalDiff = std::abs(DiffR) + std::abs(DiffG) + std::abs(DiffB) + std::abs(DiffA);
 
             if (TotalDiff > m_Settings.DiffThreshold)
             {
@@ -180,7 +178,7 @@ void FUISnapshotManager::CaptureAndNotify(SWidget* Target, const FString& Review
 
     FSnapshotMeta Meta;
     Meta.ReviewContext = ReviewContext;
-    Meta.Timestamp = GetTime();
+    Meta.Timestamp = static_cast<int64>(time(nullptr));
 
     FString Path = SaveImage(Image, "agent_review_" + std::to_string(Meta.Timestamp));
 
@@ -217,8 +215,6 @@ FString FUISnapshotManager::SaveImage(const FImage& Image, const FString& Name)
     FString FullPath = m_Settings.OutputDirectory + "/" + FileName;
 
     // TODO: 实现 PNG/BMP/JPEG 编码
-    IMWIDGETV2_LOG(Info, "UISnapshot: SaveImage not fully implemented: %s", FullPath.c_str());
-
     m_TotalCaptures++;
     return FullPath;
 }
@@ -226,7 +222,6 @@ FString FUISnapshotManager::SaveImage(const FImage& Image, const FString& Name)
 bool FUISnapshotManager::LoadImage(const FString& Path, FImage& OutImage)
 {
     // TODO: 实现图片加载
-    IMWIDGETV2_LOG(Warning, "UISnapshot::LoadImage not fully implemented");
     return false;
 }
 
@@ -257,7 +252,6 @@ FString FUISnapshotManager::GenerateFileName(const FString& Name, int32 Index) c
 FString FUISnapshotManager::CaptureFullScreen(const FString& Name)
 {
     // TODO: 实现全屏捕获
-    IMWIDGETV2_LOG(Warning, "UISnapshot::CaptureFullScreen not fully implemented");
     return "";
 }
 

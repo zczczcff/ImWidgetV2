@@ -1,20 +1,17 @@
 // SHorizontalBox.inl - SHorizontalBox 内联实现
 #pragma once
 
-namespace ImWidgetV2
-{
-
-inline SHorizontalBox::SHorizontalBox()
+inline ImWidgetV2::SHorizontalBox::SHorizontalBox()
     : m_SlotPadding(4.0f)
 {
 }
 
-inline SHorizontalBox::~SHorizontalBox()
+inline ImWidgetV2::SHorizontalBox::~SHorizontalBox()
 {
     ClearSlots();
 }
 
-inline FVector2 SHorizontalBox::ComputeDesiredSize(float WidthConstraint) const
+inline ImWidgetV2::FVector2 ImWidgetV2::SHorizontalBox::ComputeDesiredSize(float WidthConstraint) const
 {
     float TotalWidth = 0;
     float MaxHeight = 0;
@@ -37,7 +34,7 @@ inline FVector2 SHorizontalBox::ComputeDesiredSize(float WidthConstraint) const
     return FVector2(TotalWidth, MaxHeight);
 }
 
-inline void SHorizontalBox::OnArrangeChildren(const FArrangedChildren& Children, const FGeometry& AllottedGeometry) const
+inline void ImWidgetV2::SHorizontalBox::OnArrangeChildren(const FArrangedChildren& Children, const FGeometry& AllottedGeometry) const
 {
     float CurrentX = 0;
 
@@ -59,23 +56,21 @@ inline void SHorizontalBox::OnArrangeChildren(const FArrangedChildren& Children,
     }
 }
 
-inline SHorizontalBoxSlot* SHorizontalBox::AddSlot()
+inline ImWidgetV2::SHorizontalBoxSlot* ImWidgetV2::SHorizontalBox::AddSlot()
 {
     m_Slots.push_back(SHorizontalBoxSlot());
     return &m_Slots.back();
 }
 
-inline SHorizontalBoxSlot* SHorizontalBox::InsertSlot(int32 Index)
+inline ImWidgetV2::SHorizontalBoxSlot* ImWidgetV2::SHorizontalBox::InsertSlot(int32 Index)
 {
     Index = std::clamp(Index, 0, static_cast<int32>(m_Slots.size()));
     m_Slots.insert(m_Slots.begin() + Index, SHorizontalBoxSlot());
     return &m_Slots[Index];
 }
 
-inline void SHorizontalBox::ClearSlots()
+inline void ImWidgetV2::SHorizontalBox::ClearSlots()
 {
     m_Slots.clear();
     ClearChildren();
 }
-
-} // namespace ImWidgetV2

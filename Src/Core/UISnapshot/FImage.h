@@ -97,7 +97,8 @@ struct FDiffResult
     // 是否有显著差异
     bool HasSignificantDiff(float Threshold = 0.01f) const
     {
-        return (1.0f - SimilarityPercent / 100.0f) > Threshold;
+        float DiffPercent = 1.0f - SimilarityPercent / 100.0f;
+        return DiffPercent > Threshold + 0.0001f;  // 添加 epsilon 避免浮点精度问题
     }
 };
 

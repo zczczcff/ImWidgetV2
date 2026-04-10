@@ -4,6 +4,16 @@
 
 using namespace ImWidgetV2;
 
+// 测试用具体控件类
+class STestWidget : public SWidget
+{
+public:
+    STestWidget() = default;
+    virtual ~STestWidget() = default;
+
+    virtual FString GetTypeName() const override { return "TestWidget"; }
+};
+
 TEST(FGeometry, Construction)
 {
     FGeometry Geom;
@@ -112,7 +122,7 @@ TEST(FArrangedWidget, Construction)
     FArrangedWidget Arranged;
     EXPECT_FALSE(Arranged.IsValid());
 
-    SWidget Widget;
+    STestWidget Widget;
     FGeometry Geom;
     Geom.m_Position = FVector2(10, 20);
     Geom.m_Size = FVector2(100, 200);
@@ -130,7 +140,7 @@ TEST(FArrangedChildren, AddAndNum)
     EXPECT_TRUE(Children.IsEmpty());
     EXPECT_EQ(Children.Num(), 0u);
 
-    SWidget Widget;
+    STestWidget Widget;
     FGeometry Geom;
     Children.Add(FArrangedWidget(&Widget, Geom));
 
@@ -141,7 +151,7 @@ TEST(FArrangedChildren, AddAndNum)
 TEST(FArrangedChildren, Clear)
 {
     FArrangedChildren Children;
-    SWidget Widget;
+    STestWidget Widget;
     FGeometry Geom;
     Children.Add(FArrangedWidget(&Widget, Geom));
 
@@ -151,7 +161,7 @@ TEST(FArrangedChildren, Clear)
 
 TEST(SWidget, Construction)
 {
-    SWidget Widget;
+    STestWidget Widget;
     EXPECT_EQ(Widget.GetName(), "");
     EXPECT_EQ(Widget.GetParent(), nullptr);
     EXPECT_TRUE(Widget.IsVisible());
@@ -160,14 +170,14 @@ TEST(SWidget, Construction)
 
 TEST(SWidget, SetName)
 {
-    SWidget Widget;
+    STestWidget Widget;
     Widget.SetName("TestWidget");
     EXPECT_EQ(Widget.GetName(), "TestWidget");
 }
 
 TEST(SWidget, Visibility)
 {
-    SWidget Widget;
+    STestWidget Widget;
     Widget.SetVisibility(false);
     EXPECT_FALSE(Widget.IsVisible());
 

@@ -1,5 +1,7 @@
 // EventDispatcher.cpp - 事件分发器实现
 #include "EventDispatcher.h"
+#include "Event.h"
+#include "../Layout/SWidget.h"
 
 namespace ImWidgetV2
 {
@@ -39,11 +41,11 @@ void FEventDispatcher::RouteEvent(TSharedPtr<FInputEvent> Event, SWidget* Target
 
     if (Event->IsHandled()) return;
 
-    if (Event->Is<FPointerEvent>())
+    if (Event->IsPointerEvent())
     {
         RoutePointerEvent(std::static_pointer_cast<FPointerEvent>(Event), Target);
     }
-    else if (Event->Is<FKeyEvent>())
+    else if (Event->IsKeyEvent())
     {
         RouteKeyEvent(std::static_pointer_cast<FKeyEvent>(Event), Target);
     }

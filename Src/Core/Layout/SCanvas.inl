@@ -1,19 +1,16 @@
 // SCanvas.inl - SCanvas 内联实现
 #pragma once
 
-namespace ImWidgetV2
-{
-
-inline SCanvas::SCanvas()
+inline ImWidgetV2::SCanvas::SCanvas()
 {
 }
 
-inline SCanvas::~SCanvas()
+inline ImWidgetV2::SCanvas::~SCanvas()
 {
     ClearSlots();
 }
 
-inline FVector2 SCanvas::ComputeDesiredSize(float WidthConstraint) const
+inline ImWidgetV2::FVector2 ImWidgetV2::SCanvas::ComputeDesiredSize(float WidthConstraint) const
 {
     float MaxX = 0;
     float MaxY = 0;
@@ -29,7 +26,7 @@ inline FVector2 SCanvas::ComputeDesiredSize(float WidthConstraint) const
     return FVector2(MaxX, MaxY);
 }
 
-inline void SCanvas::OnArrangeChildren(const FArrangedChildren& Children, const FGeometry& AllottedGeometry) const
+inline void ImWidgetV2::SCanvas::OnArrangeChildren(const FArrangedChildren& Children, const FGeometry& AllottedGeometry) const
 {
     for (size_t i = 0; i < Children.Num() && i < m_Slots.size(); ++i)
     {
@@ -56,13 +53,13 @@ inline void SCanvas::OnArrangeChildren(const FArrangedChildren& Children, const 
     }
 }
 
-inline SCanvasSlot* SCanvas::AddSlot()
+inline ImWidgetV2::SCanvasSlot* ImWidgetV2::SCanvas::AddSlot()
 {
     m_Slots.push_back(SCanvasSlot());
     return &m_Slots.back();
 }
 
-inline void SCanvas::RemoveSlot(SWidget* Widget)
+inline void ImWidgetV2::SCanvas::RemoveSlot(SWidget* Widget)
 {
     auto It = std::find_if(m_Slots.begin(), m_Slots.end(),
         [Widget](const SCanvasSlot& Slot) { return Slot.m_pContent == Widget; });
@@ -72,7 +69,7 @@ inline void SCanvas::RemoveSlot(SWidget* Widget)
     }
 }
 
-inline SCanvasSlot* SCanvas::FindSlot(SWidget* Widget) const
+inline ImWidgetV2::SCanvasSlot* ImWidgetV2::SCanvas::FindSlot(SWidget* Widget) const
 {
     for (auto& Slot : m_Slots)
     {
@@ -82,10 +79,8 @@ inline SCanvasSlot* SCanvas::FindSlot(SWidget* Widget) const
     return nullptr;
 }
 
-inline void SCanvas::ClearSlots()
+inline void ImWidgetV2::SCanvas::ClearSlots()
 {
     m_Slots.clear();
     ClearChildren();
 }
-
-} // namespace ImWidgetV2

@@ -6,6 +6,7 @@
 #include <vector>
 #include <map>
 #include <memory>
+#include <algorithm>
 
 namespace ImWidgetV2
 {
@@ -110,16 +111,28 @@ struct FLinearColor
     static FLinearColor Red() { return FLinearColor(1, 0, 0, 1); }
     static FLinearColor Green() { return FLinearColor(0, 1, 0, 1); }
     static FLinearColor Blue() { return FLinearColor(0, 0, 1, 1); }
+    static FLinearColor Gray() { return FLinearColor(0.5f, 0.5f, 0.5f, 1); }
+    static FLinearColor Cyan() { return FLinearColor(0, 1, 1, 1); }
     static FLinearColor Transparent() { return FLinearColor(0, 0, 0, 0); }
 
     FLinearColor operator*(float Scalar) const
     {
-        return FLinearColor(R * Scalar, G * Scalar, B * Scalar, A * Scalar);
+        return FLinearColor(R * Scalar, G * Scalar, B * Scalar, A);
     }
 
     FLinearColor operator+(const FLinearColor& C) const
     {
         return FLinearColor(R + C.R, G + C.G, B + C.B, A + C.A);
+    }
+
+    bool operator==(const FLinearColor& C) const
+    {
+        return R == C.R && G == C.G && B == C.B && A == C.A;
+    }
+
+    bool operator!=(const FLinearColor& C) const
+    {
+        return !(*this == C);
     }
 };
 
@@ -139,6 +152,56 @@ struct FColor : public FLinearColor
 // ============================================================================
 using FString = std::string;
 using FWString = std::wstring;
+
+// ============================================================================
+// FName - 轻量级字符串标识符
+// ============================================================================
+class FName
+{
+public:
+    FName() : m_Index(0) {}
+
+    FName(const char* Str)
+    {
+        auto It = std::find(m_StringTable.begin(), m_StringTable.end(), std::string(Str));
+        if (It == m_StringTable.end())
+        {
+            m_Index = static_cast<uint32>(m_StringTable.size());
+            m_StringTable.push_back(std::string(Str));
+        }
+        else
+        {
+            m_Index = static_cast<uint32>(std::distance(m_StringTable.begin(), It));
+        }
+    }
+
+    FName(const std::string& Str)
+    {
+        auto It = std::find(m_StringTable.begin(), m_StringTable.end(), Str);
+        if (It == m_StringTable.end())
+        {
+            m_Index = static_cast<uint32>(m_StringTable.size());
+            m_StringTable.push_back(Str);
+        }
+        else
+        {
+            m_Index = static_cast<uint32>(std::distance(m_StringTable.begin(), It));
+        }
+    }
+
+    bool operator==(const FName& Other) const { return m_Index == Other.m_Index; }
+    bool operator!=(const FName& Other) const { return m_Index != Other.m_Index; }
+    bool operator<(const FName& Other) const { return m_Index < Other.m_Index; }
+
+    uint32 GetIndex() const { return m_Index; }
+    const std::string& ToString() const { return m_StringTable[m_Index]; }
+
+private:
+    uint32 m_Index;
+    static std::vector<std::string> m_StringTable;
+};
+
+inline std::vector<std::string> FName::m_StringTable;
 
 // ============================================================================
 // 智能指针

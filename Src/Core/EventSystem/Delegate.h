@@ -15,7 +15,7 @@ class FDelegateBase
 {
 public:
     virtual ~FDelegateBase() = default;
-    virtual void Execute() const = 0;
+    virtual void Execute() const {}
     virtual bool IsBound() const = 0;
     virtual void Unbind() = 0;
 };

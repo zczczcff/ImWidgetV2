@@ -1,8 +1,6 @@
 // EventDispatcher.h - 事件分发器
 #pragma once
 
-#include "Event.h"
-#include "Delegate.h"
 #include "../../../Include/ImWidgetV2/Types.h"
 
 namespace ImWidgetV2
@@ -10,6 +8,9 @@ namespace ImWidgetV2
 
 // 前向声明
 class SWidget;
+class FInputEvent;
+class FPointerEvent;
+class FKeyEvent;
 
 // ============================================================================
 // 事件路由策略

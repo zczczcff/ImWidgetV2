@@ -1,20 +1,17 @@
 // SVerticalBox.inl - SVerticalBox 内联实现
 #pragma once
 
-namespace ImWidgetV2
-{
-
-inline SVerticalBox::SVerticalBox()
+inline ImWidgetV2::SVerticalBox::SVerticalBox()
     : m_SlotPadding(4.0f)
 {
 }
 
-inline SVerticalBox::~SVerticalBox()
+inline ImWidgetV2::SVerticalBox::~SVerticalBox()
 {
     ClearSlots();
 }
 
-inline FVector2 SVerticalBox::ComputeDesiredSize(float WidthConstraint) const
+inline ImWidgetV2::FVector2 ImWidgetV2::SVerticalBox::ComputeDesiredSize(float WidthConstraint) const
 {
     float TotalHeight = 0;
     float MaxWidth = 0;
@@ -62,7 +59,7 @@ inline FVector2 SVerticalBox::ComputeDesiredSize(float WidthConstraint) const
     return FVector2(MaxWidth, TotalHeight);
 }
 
-inline void SVerticalBox::OnArrangeChildren(const FArrangedChildren& Children, const FGeometry& AllottedGeometry) const
+inline void ImWidgetV2::SVerticalBox::OnArrangeChildren(const FArrangedChildren& Children, const FGeometry& AllottedGeometry) const
 {
     float CurrentY = 0;
     float TotalWeight = 0;
@@ -98,23 +95,21 @@ inline void SVerticalBox::OnArrangeChildren(const FArrangedChildren& Children, c
     }
 }
 
-inline SVerticalBoxSlot* SVerticalBox::AddSlot()
+inline ImWidgetV2::SVerticalBoxSlot* ImWidgetV2::SVerticalBox::AddSlot()
 {
     m_Slots.push_back(SVerticalBoxSlot());
     return &m_Slots.back();
 }
 
-inline SVerticalBoxSlot* SVerticalBox::InsertSlot(int32 Index)
+inline ImWidgetV2::SVerticalBoxSlot* ImWidgetV2::SVerticalBox::InsertSlot(int32 Index)
 {
     Index = std::clamp(Index, 0, static_cast<int32>(m_Slots.size()));
     m_Slots.insert(m_Slots.begin() + Index, SVerticalBoxSlot());
     return &m_Slots[Index];
 }
 
-inline void SVerticalBox::ClearSlots()
+inline void ImWidgetV2::SVerticalBox::ClearSlots()
 {
     m_Slots.clear();
     ClearChildren();
 }
-
-} // namespace ImWidgetV2

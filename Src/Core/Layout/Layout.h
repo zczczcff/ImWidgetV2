@@ -8,13 +8,8 @@
 #include "SHorizontalBox.h"
 #include "SCanvas.h"
 
-namespace ImWidgetV2
-{
-
 // 内联实现文件
 #include "SWidget.inl"
 #include "SVerticalBox.inl"
 #include "SHorizontalBox.inl"
 #include "SCanvas.inl"
-
-} // namespace ImWidgetV2

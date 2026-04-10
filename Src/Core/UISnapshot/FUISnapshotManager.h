@@ -4,6 +4,7 @@
 #include "FSnapshotSettings.h"
 #include "FImage.h"
 #include "../../../Include/ImWidgetV2/Types.h"
+#include <functional>
 
 namespace ImWidgetV2
 {

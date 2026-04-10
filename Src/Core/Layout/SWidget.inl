@@ -1,22 +1,19 @@
 // SWidget.inl - SWidget 内联实现
 #pragma once
 
-namespace ImWidgetV2
-{
-
-inline SWidget::SWidget()
+inline ImWidgetV2::SWidget::SWidget()
     : m_pParent(nullptr)
     , m_WidgetState(EWidgetState::Normal)
     , m_bIsVisible(true)
 {
 }
 
-inline SWidget::~SWidget()
+inline ImWidgetV2::SWidget::~SWidget()
 {
     ClearChildren();
 }
 
-inline void SWidget::AddChild(TSharedPtr<SWidget> Child)
+inline void ImWidgetV2::SWidget::AddChild(TSharedPtr<SWidget> Child)
 {
     if (Child)
     {
@@ -25,7 +22,7 @@ inline void SWidget::AddChild(TSharedPtr<SWidget> Child)
     }
 }
 
-inline void SWidget::RemoveChild(SWidget* Child)
+inline void ImWidgetV2::SWidget::RemoveChild(SWidget* Child)
 {
     m_Children.erase(
         std::remove_if(m_Children.begin(), m_Children.end(),
@@ -34,12 +31,12 @@ inline void SWidget::RemoveChild(SWidget* Child)
     );
 }
 
-inline void SWidget::ClearChildren()
+inline void ImWidgetV2::SWidget::ClearChildren()
 {
     m_Children.clear();
 }
 
-inline FVector2 SWidget::ComputeDesiredSize(float WidthConstraint) const
+inline ImWidgetV2::FVector2 ImWidgetV2::SWidget::ComputeDesiredSize(float WidthConstraint) const
 {
     FVector2 DesiredSize(0, 0);
 
@@ -56,7 +53,7 @@ inline FVector2 SWidget::ComputeDesiredSize(float WidthConstraint) const
     return DesiredSize;
 }
 
-inline void SWidget::OnArrangeChildren(const FArrangedChildren& Children, const FGeometry& AllottedGeometry) const
+inline void ImWidgetV2::SWidget::OnArrangeChildren(const FArrangedChildren& Children, const FGeometry& AllottedGeometry) const
 {
     // 默认实现：子控件按顺序排列
     float CurrentY = 0;
@@ -68,34 +65,32 @@ inline void SWidget::OnArrangeChildren(const FArrangedChildren& Children, const 
     }
 }
 
-inline SWidget::FReply SWidget::OnPointerPressed(FPointerEvent& Event)
+inline ImWidgetV2::SWidget::FReply ImWidgetV2::SWidget::OnPointerPressed(FPointerEvent& Event)
 {
     return FReply::Unhandled();
 }
 
-inline SWidget::FReply SWidget::OnPointerReleased(FPointerEvent& Event)
+inline ImWidgetV2::SWidget::FReply ImWidgetV2::SWidget::OnPointerReleased(FPointerEvent& Event)
 {
     return FReply::Unhandled();
 }
 
-inline SWidget::FReply SWidget::OnPointerMoved(FPointerEvent& Event)
+inline ImWidgetV2::SWidget::FReply ImWidgetV2::SWidget::OnPointerMoved(FPointerEvent& Event)
 {
     return FReply::Unhandled();
 }
 
-inline SWidget::FReply SWidget::OnKeyPressed(FKeyEvent& Event)
+inline ImWidgetV2::SWidget::FReply ImWidgetV2::SWidget::OnKeyPressed(FKeyEvent& Event)
 {
     return FReply::Unhandled();
 }
 
-inline SWidget::FReply SWidget::OnKeyReleased(FKeyEvent& Event)
+inline ImWidgetV2::SWidget::FReply ImWidgetV2::SWidget::OnKeyReleased(FKeyEvent& Event)
 {
     return FReply::Unhandled();
 }
 
-inline SWidget::FReply SWidget::OnCharInput(FCharEvent& Event)
+inline ImWidgetV2::SWidget::FReply ImWidgetV2::SWidget::OnCharInput(FCharEvent& Event)
 {
     return FReply::Unhandled();
 }
-
-} // namespace ImWidgetV2

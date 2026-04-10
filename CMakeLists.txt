@@ -11,6 +11,9 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 # 静态编译
 set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 
+# UTF-8 支持
+add_compile_options("$<$<CXX_COMPILER_ID:MSVC>:/utf-8>")
+
 # 输出配置
 set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)
 set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
@@ -42,97 +45,71 @@ FetchContent_MakeAvailable(glfw)
 # ============================================================================
 # ImWidgetV2 库
 # ============================================================================
+
+# ImGui 源文件
+set(IMGUI_SOURCES
+    ${imgui_SOURCE_DIR}/imgui.cpp
+    ${imgui_SOURCE_DIR}/imgui_demo.cpp
+    ${imgui_SOURCE_DIR}/imgui_draw.cpp
+    ${imgui_SOURCE_DIR}/imgui_tables.cpp
+    ${imgui_SOURCE_DIR}/imgui_widgets.cpp
+)
+
 set(IMWIDGETV2_SOURCES
-    Src/Core/EventSystem/Event.cpp
+    # EventSystem
     Src/Core/EventSystem/EventDispatcher.cpp
-    Src/Core/EventSystem/Delegate.cpp
-    Src/Core/Rendering/Render.cpp
+
+    # Style
     Src/Core/Style/Style.cpp
-    Src/Core/Style/SlateBrush.cpp
+
+    # Layout
     Src/Core/Layout/Layout.cpp
-    Src/Core/Layout/SWidget.cpp
-    Src/Core/Layout/SVerticalBox.cpp
-    Src/Core/Layout/SHorizontalBox.cpp
-    Src/Core/Layout/SCanvas.cpp
-    Src/Core/Animation/Animation.cpp
+
+    # UISnapshot
     Src/Core/UISnapshot/UISnapshot.cpp
-    Src/Core/Resource/ResourceManager.cpp
-    Src/Core/Input/InputManager.cpp
-    Src/Platform/Window/Window.cpp
-    Src/Platform/Window/WindowManager.cpp
-    Src/Platform/Viewport/Viewport.cpp
-    Src/Platform/RenderBackend/RenderBackend.cpp
-    Src/Platform/RenderBackend/OpenGL3RenderBackend.cpp
-    Src/Tools/Debug/WidgetReflector.cpp
-    Src/Tools/Debug/StyleEditor.cpp
-    Src/Tools/Performance/PerformanceProfiler.cpp
+
+    # ImGui
+    ${IMGUI_SOURCES}
 )
 
 set(IMWIDGETV2_HEADERS
+    # Public headers
     Include/ImWidgetV2/ImWidgetV2.h
     Include/ImWidgetV2/Types.h
     Include/ImWidgetV2/Config.h
+
+    # EventSystem
     Src/Core/EventSystem/Event.h
     Src/Core/EventSystem/EventDispatcher.h
     Src/Core/EventSystem/Delegate.h
     Src/Core/EventSystem/InputComponent.h
-    Src/Core/Rendering/Render.h
-    Src/Core/Rendering/IRenderer.h
-    Src/Core/Rendering/ShapeRenderer.h
-    Src/Core/Rendering/ClipRect.h
-    Src/Core/Rendering/Layer.h
+
+    # Style
     Src/Core/Style/Style.h
     Src/Core/Style/FStyleSet.h
     Src/Core/Style/FSlateBrush.h
     Src/Core/Style/FSlateColor.h
     Src/Core/Style/FSlateFontInfo.h
     Src/Core/Style/EWidgetState.h
+
+    # Layout
     Src/Core/Layout/Layout.h
     Src/Core/Layout/FGeometry.h
     Src/Core/Layout/FArrangedWidget.h
     Src/Core/Layout/SWidget.h
+    Src/Core/Layout/SWidget.inl
     Src/Core/Layout/SVerticalBox.h
+    Src/Core/Layout/SVerticalBox.inl
     Src/Core/Layout/SHorizontalBox.h
+    Src/Core/Layout/SHorizontalBox.inl
     Src/Core/Layout/SCanvas.h
-    Src/Core/Layout/SOverlay.h
-    Src/Core/Layout/SBorder.h
-    Src/Core/Animation/Animation.h
-    Src/Core/Animation/TAnimatable.h
-    Src/Core/Animation/IInterpolator.h
-    Src/Core/Animation/FAnimationManager.h
-    Src/Core/Animation/Interpolators.h
+    Src/Core/Layout/SCanvas.inl
+
+    # UISnapshot
     Src/Core/UISnapshot/FUISnapshotManager.h
     Src/Core/UISnapshot/FImage.h
     Src/Core/UISnapshot/FSnapshotSettings.h
     Src/Core/UISnapshot/EImageFormat.h
-    Src/Core/Resource/ResourceManager.h
-    Src/Core/Resource/FTextureHandle.h
-    Src/Core/Resource/FFontHandle.h
-    Src/Core/Resource/FTextureCache.h
-    Src/Core/Input/InputManager.h
-    Src/Core/Input/FInputState.h
-    Src/Core/Input/EKeyCode.h
-    Src/Core/Input/EMouseButton.h
-    Src/Platform/Window/Window.h
-    Src/Platform/Window/SWindow.h
-    Src/Platform/Window/EWindowFlags.h
-    Src/Platform/Window/WindowManager.h
-    Src/Platform/Viewport/Viewport.h
-    Src/Platform/Viewport/SViewport.h
-    Src/Platform/Viewport/FRenderTexture.h
-    Src/Platform/Viewport/CoordinateConverter.h
-    Src/Platform/RenderBackend/IRenderBackend.h
-    Src/Platform/RenderBackend/OpenGL3RenderBackend.h
-    Src/Platform/RenderBackend/D3D11RenderBackend.h
-    Src/Platform/RenderBackend/FTextureBridge.h
-    Src/Platform/RenderBackend/FTextureDesc.h
-    Src/Tools/Debug/WidgetReflector.h
-    Src/Tools/Debug/StyleEditor.h
-    Src/Tools/Debug/FWidgetInfo.h
-    Src/Tools/Debug/DebugDraw.h
-    Src/Tools/Performance/PerformanceProfiler.h
-    Src/Tools/Performance/ImGuiMetrics.h
-    Src/Tools/Performance/PerformancePanel.h
 )
 
 add_library(ImWidgetV2 STATIC ${IMWIDGETV2_SOURCES} ${IMWIDGETV2_HEADERS})
@@ -143,7 +120,6 @@ target_include_directories(ImWidgetV2 PUBLIC
     ${glfw_SOURCE_DIR}/include
 )
 target_link_libraries(ImWidgetV2 PUBLIC
-    imgui
     glfw
 )
 
@@ -169,6 +145,7 @@ set(IMWIDGETV2_TESTS
     Tests/Core/EventSystem/EventTest.cpp
     Tests/Core/Layout/LayoutTest.cpp
     Tests/Core/Style/StyleTest.cpp
+    Tests/Core/UISnapshot/UISnapshotTest.cpp
 )
 
 add_executable(ImWidgetV2Tests ${IMWIDGETV2_TESTS})
@@ -200,7 +177,21 @@ gtest_discover_tests(ImWidgetV2Tests)
 # ============================================================================
 # 示例程序
 # ============================================================================
+set(IMGUI_BACKEND_SOURCES
+    ${imgui_SOURCE_DIR}/backends/imgui_impl_glfw.cpp
+    ${imgui_SOURCE_DIR}/backends/imgui_impl_opengl3.cpp
+)
+
 add_executable(ImWidgetV2Demo
     Examples/Demo/main.cpp
+    ${IMGUI_BACKEND_SOURCES}
 )
-target_link_libraries(ImWidgetV2Demo PRIVATE ImWidgetV2)
+target_include_directories(ImWidgetV2Demo PRIVATE
+    ${CMAKE_SOURCE_DIR}/Include
+    ${imgui_SOURCE_DIR}/backends
+)
+target_link_libraries(ImWidgetV2Demo PRIVATE
+    ImWidgetV2
+    glfw
+    opengl32.lib
+)
