@@ -15,6 +15,7 @@
 | **Animation** | [Animation/](Animation/CLAUDE.md) | 可动画属性、插值器 |
 | **Resource** | [Resource/](Resource/CLAUDE.md) | 纹理/字体句柄、资源缓存 |
 | **Input** | [Input/](Input/CLAUDE.md) | ImGuiIO 封装、输入捕获 |
+| **UISnapshot** | [UISnapshot/](UISnapshot/CLAUDE.md) | UI 快照导出、Agent 评审支持 |
 
 ## 模块依赖图
 
@@ -28,6 +29,8 @@ graph LR
     Resource --> Style
     Animation --> Style
     Animation --> Layout
+    Rendering --> UISnapshot
+    UISnapshot --> Agent[Agent 评审]
 ```
 
 ## 设计原则

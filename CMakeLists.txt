@@ -55,6 +55,7 @@ set(IMWIDGETV2_SOURCES
     Src/Core/Layout/SHorizontalBox.cpp
     Src/Core/Layout/SCanvas.cpp
     Src/Core/Animation/Animation.cpp
+    Src/Core/UISnapshot/UISnapshot.cpp
     Src/Core/Resource/ResourceManager.cpp
     Src/Core/Input/InputManager.cpp
     Src/Platform/Window/Window.cpp
@@ -100,6 +101,10 @@ set(IMWIDGETV2_HEADERS
     Src/Core/Animation/IInterpolator.h
     Src/Core/Animation/FAnimationManager.h
     Src/Core/Animation/Interpolators.h
+    Src/Core/UISnapshot/FUISnapshotManager.h
+    Src/Core/UISnapshot/FImage.h
+    Src/Core/UISnapshot/FSnapshotSettings.h
+    Src/Core/UISnapshot/EImageFormat.h
     Src/Core/Resource/ResourceManager.h
     Src/Core/Resource/FTextureHandle.h
     Src/Core/Resource/FFontHandle.h

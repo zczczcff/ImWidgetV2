@@ -14,6 +14,7 @@
 #include "Core/Animation/Animation.h"
 #include "Core/Resource/ResourceManager.h"
 #include "Core/Input/InputManager.h"
+#include "Core/UISnapshot/FUISnapshotManager.h"
 
 // Platform
 #include "Platform/Window/Window.h"

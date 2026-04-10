@@ -39,6 +39,7 @@ graph TB
         Animation[动画系统]
         Resource[资源管理]
         Input[输入系统]
+        UISnapshot[UI快照]
     end
 
     subgraph 工具层["工具层"]
@@ -68,6 +69,7 @@ graph TB
 | **动画系统** | [Src/Core/Animation/](Src/Core/Animation/) | 可动画属性、插值器 |
 | **资源管理** | [Src/Core/Resource/](Src/Core/Resource/) | 纹理、字体句柄 |
 | **输入系统** | [Src/Core/Input/](Src/Core/Input/) | ImGuiIO 封装 |
+| **UI 快照** | [Src/Core/UISnapshot/](Src/Core/UISnapshot/) | UI 截图、Agent 评审 |
 | **窗口管理** | [Src/Platform/Window/](Src/Platform/Window/) | SWindow 封装 |
 | **视口管理** | [Src/Platform/Viewport/](Src/Platform/Viewport/) | SViewport 管理 |
 | **渲染后端** | [Src/Platform/RenderBackend/](Src/Platform/RenderBackend/) | IRenderBackend 接口 |
