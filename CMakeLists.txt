@@ -68,6 +68,15 @@ set(IMWIDGETV2_SOURCES
     # UISnapshot
     Src/Core/UISnapshot/UISnapshot.cpp
 
+    # Widgets
+    Src/Core/Widgets/SButton.cpp
+
+    # Platform - RenderBackend
+    Src/Platform/RenderBackend/OpenGLBackend.cpp
+
+    # Platform - Window
+    Src/Platform/Window/SWindow.cpp
+
     # ImGui
     ${IMGUI_SOURCES}
 )
@@ -110,6 +119,16 @@ set(IMWIDGETV2_HEADERS
     Src/Core/UISnapshot/FImage.h
     Src/Core/UISnapshot/FSnapshotSettings.h
     Src/Core/UISnapshot/EImageFormat.h
+
+    # Widgets
+    Src/Core/Widgets/SButton.h
+
+    # Platform - RenderBackend
+    Src/Platform/RenderBackend/IRenderBackend.h
+    Src/Platform/RenderBackend/OpenGLBackend.h
+
+    # Platform - Window
+    Src/Platform/Window/SWindow.h
 )
 
 add_library(ImWidgetV2 STATIC ${IMWIDGETV2_SOURCES} ${IMWIDGETV2_HEADERS})
