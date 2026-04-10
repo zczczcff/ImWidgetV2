@@ -70,6 +70,9 @@ set(IMWIDGETV2_SOURCES
 
     # Widgets
     Src/Core/Widgets/SButton.cpp
+    Src/Core/Widgets/SText.cpp
+    Src/Core/Widgets/SSlider.cpp
+    Src/Core/Widgets/SImage.cpp
 
     # Platform - RenderBackend
     Src/Platform/RenderBackend/OpenGLBackend.cpp
@@ -122,6 +125,9 @@ set(IMWIDGETV2_HEADERS
 
     # Widgets
     Src/Core/Widgets/SButton.h
+    Src/Core/Widgets/SText.h
+    Src/Core/Widgets/SSlider.h
+    Src/Core/Widgets/SImage.h
 
     # Platform - RenderBackend
     Src/Platform/RenderBackend/IRenderBackend.h
