@@ -234,6 +234,7 @@ add_executable(ImWidgetV2Demo
 )
 target_include_directories(ImWidgetV2Demo PRIVATE
     ${CMAKE_SOURCE_DIR}/Include
+    ${CMAKE_SOURCE_DIR}/Src
     ${imgui_SOURCE_DIR}/backends
 )
 target_link_libraries(ImWidgetV2Demo PRIVATE
