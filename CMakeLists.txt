@@ -68,6 +68,11 @@ set(IMWIDGETV2_SOURCES
     # UISnapshot
     Src/Core/UISnapshot/UISnapshot.cpp
 
+    # Animation
+    Src/Core/Animation/Interpolator.cpp
+    Src/Core/Animation/FPropertyAnimation.cpp
+    Src/Core/Animation/FAnimationManager.cpp
+
     # Widgets
     Src/Core/Widgets/SButton.cpp
     Src/Core/Widgets/SText.cpp
@@ -123,6 +128,12 @@ set(IMWIDGETV2_HEADERS
     Src/Core/UISnapshot/FSnapshotSettings.h
     Src/Core/UISnapshot/EImageFormat.h
 
+    # Animation
+    Src/Core/Animation/Animation.h
+    Src/Core/Animation/Interpolator.h
+    Src/Core/Animation/FPropertyAnimation.h
+    Src/Core/Animation/FAnimationManager.h
+
     # Widgets
     Src/Core/Widgets/SButton.h
     Src/Core/Widgets/SText.h
@@ -171,6 +182,7 @@ set(IMWIDGETV2_TESTS
     Tests/Core/Layout/LayoutTest.cpp
     Tests/Core/Style/StyleTest.cpp
     Tests/Core/UISnapshot/UISnapshotTest.cpp
+    Tests/Core/Animation/AnimationTest.cpp
 )
 
 add_executable(ImWidgetV2Tests ${IMWIDGETV2_TESTS})
