@@ -79,6 +79,10 @@ set(IMWIDGETV2_SOURCES
     Src/Core/Widgets/SSlider.cpp
     Src/Core/Widgets/SImage.cpp
 
+    # Tools - Debug
+    Src/Tools/Debug/WidgetReflector.cpp
+    Src/Tools/Performance/PerformanceProfiler.cpp
+
     # Platform - RenderBackend
     Src/Platform/RenderBackend/OpenGLBackend.cpp
 
@@ -139,6 +143,11 @@ set(IMWIDGETV2_HEADERS
     Src/Core/Widgets/SText.h
     Src/Core/Widgets/SSlider.h
     Src/Core/Widgets/SImage.h
+
+    # Tools
+    Src/Tools/DebugTools.h
+    Src/Tools/Debug/WidgetReflector.h
+    Src/Tools/Performance/PerformanceProfiler.h
 
     # Platform - RenderBackend
     Src/Platform/RenderBackend/IRenderBackend.h
