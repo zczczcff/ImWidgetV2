@@ -1,0 +1,30 @@
+# ImWidgetV2 .gitignore
+
+# Build outputs
+Build/
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+*.sln
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+*.cmake
+
+# Third-party (external dependencies)
+ThirdParty/
+
+# IDE
+.vs/
+.vscode/
+*.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
